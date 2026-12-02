@@ -10,6 +10,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230066FF'/%3E%3Ctext x='16' y='22' font-family='Inter,Arial,sans-serif' font-size='15' font-weight='800' fill='white' text-anchor='middle'%3E%24%3C/text%3E%3C/svg%3E" />
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@pyscript/core@0.7.31/dist/core.css" />
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@pyscript/core@0.7.31/dist/core.js"></script>
 </head>
 <body>
 
@@ -43,7 +45,7 @@
     <!-- results -->
     <section class="card" aria-label="Results">
       <div class="hero-result">
-        <p class="hero-label">After-tax income</p>
+        <p class="hero-label">After-tax income <span class="loading" id="loading">· starting Python…</span></p>
         <p class="hero-value" id="after-tax">$0</p>
         <p class="hero-sub"><strong id="monthly">$0</strong> / month &nbsp;·&nbsp; <strong id="biweekly">$0</strong> / bi-weekly</p>
       </div>
@@ -82,7 +84,6 @@
     </div>
   </footer>
 
-  <script src="tax-data.js"></script>
-  <script src="app.js"></script>
+  <script type="py" src="./main.py" config="./pyscript.toml"></script>
 </body>
 </html>

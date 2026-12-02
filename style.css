@@ -108,3 +108,5 @@ td.accent { color: var(--blue); font-weight: 600; }
 .footnote { color: var(--grey); font-size: 12.5px; margin-top: 26px; line-height: 1.6; }
 .footer { border-top: 1px solid var(--line); padding: 22px 0 40px; color: var(--grey); font-size: 13px; }
 .footer a { color: var(--blue); text-decoration: none; }
+
+.loading { font-weight: 500; opacity: 0.6; }

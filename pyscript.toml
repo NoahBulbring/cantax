@@ -1,0 +1,4 @@
+# PyScript loads these modules into the in-browser Python before main.py runs.
+[files]
+"./cantax.py" = ""
+"./tax_data.py" = ""

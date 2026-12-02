@@ -14,17 +14,32 @@ Live demo: https://noahbulbring.github.io/cantax/
 
 ## Run it
 
-No build step, no dependencies — plain HTML/CSS/JS, everything runs in the browser.
+Written in Python with no dependencies (standard library only). The web app runs the same Python in your browser via [PyScript](https://pyscript.net), so nothing leaves your machine. The first visit downloads the Python runtime (about 10 MB); after that it's cached.
 
 ```bash
 git clone https://github.com/NoahBulbring/cantax.git
 cd cantax
-open index.html
+python -m http.server 8000   # then open http://localhost:8000
+```
+
+PyScript loads the `.py` files over HTTP, so opening `index.html` straight from disk won't work.
+
+### Command line
+
+```bash
+python cantax.py 75000 --province ON
+python cantax.py 120000 -p BC --deductions 10000 --no-payroll
+```
+
+### Tests
+
+```bash
+python -m unittest
 ```
 
 ## How it works
 
-`tax-data.js` holds the 2025 rate tables (CRA indexed amounts and provincial budgets). `app.js` runs a standard progressive-bracket calculation, applies non-refundable basic-personal-amount credits at the lowest bracket rate, then layers on jurisdiction-specific rules (Ontario surtax and health premium, Quebec 16.5% abatement) and payroll contributions.
+`tax_data.py` holds the 2025 rate tables (CRA indexed amounts and provincial budgets). `cantax.py` runs a standard progressive-bracket calculation, applies non-refundable basic-personal-amount credits at the lowest bracket rate, then layers on jurisdiction-specific rules (Ontario surtax and health premium, Quebec 16.5% abatement) and payroll contributions. `main.py` is the browser UI.
 
 The federal first-bracket rate is shown as 14.5% for 2025 — the legislated mid-year rate cut (15% Jan–Jun, 14% Jul–Dec) averages to 14.5% for the full tax year.
 
